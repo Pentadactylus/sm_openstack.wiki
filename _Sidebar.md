@@ -1,2 +1,4 @@
 ### Usage
-[Creation](Creation)
+* [Creation](Creation)
+* [Retrieval](Retrieval)
+* [Deletion](Deletion)
