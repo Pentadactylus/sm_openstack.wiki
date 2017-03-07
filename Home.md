@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-DISCO is currently built as a Service Manager for [Hurtle](https://hurtle.it). For this, the necessary SDK has to be installed: [hurtle_cc_sdk](https://github.com/icclab/hurtle_cc_sdk).
+DISCO is currently built as a Service Manager for [Hurtle](https://hurtle.it). For this, the necessary SDK has to be installed: [hurtle_cc_sdk](https://github.com/icclab/hurtle_cc_sdk). At a later version, this dependency might get removed.
 
 ## Core components
-DISCO is accessible either over manual HTTP commands or over a designated dashboard, developed for the easy access of DISCO services.
+DISCO is accessible either over manual HTTP commands (REST interface) or over a designated dashboard, developed for the easy access of DISCO services.
 * [DISCO dashboard](https://github.com/icclab/disco-dashboard)
 * DISCO backend
 
