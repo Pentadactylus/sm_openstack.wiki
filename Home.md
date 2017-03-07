@@ -23,10 +23,10 @@ At the moment, DISCO supports only create, retrieve and delete of the CRUD opera
 * [Deletion](Deletion)
 
 ## Extending DISCO
-* introduction to components
-* overview over a component
-* developing new components
-* development patters
+* [Introduction to components](Introduction-to-Components)
+* [Overview over a component](Overview-over-a-Component)
+* [Developing new components](Developing-new-Components)
+* ["design patters"](Design-Patters)
 
 ## Supporting services
 * Hadoop
