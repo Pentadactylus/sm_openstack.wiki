@@ -1,0 +1,3 @@
+What is a component? In order to understand what a component is, DISCO's processing has to be explained - more concisely, the creation part.
+
+DISCO's output is in every case a string, it doesn't matter whether this string is programming code, a book's chapters, or a Heat template. This string is usually composed of several different parts that are concatenated to a very long string. DISCO then takes this string and submits it to the deploy method of a class Deployer or one of its subclasses. In standard DISCO, this subclass is called OpenstackDeployer. 
