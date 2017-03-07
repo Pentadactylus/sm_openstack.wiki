@@ -22,6 +22,8 @@ At the moment, DISCO supports only create, retrieve and delete of the CRUD opera
 * [Retrieval](Retrieval)
 * [Deletion](Deletion)
 
+## DISCO internals
+
 ## Extending DISCO
 * [Introduction to components](Introduction-to-Components)
 * [Overview over a component](Overview-over-a-Component)
