@@ -37,15 +37,18 @@ The parameters given in header `X-OCCI-Attribute` are automatically forwarded to
 * `icclab.disco.hurtle.username` – OpenStack username for cluster deployment
 * `icclab.disco.hurtle.region` – Needs to contain the OpenStack region for the deployment
 * `icclab.disco.hurtle.password` – The OpenStack password of the given user
-* `icclab.disco.components.heat.masterimage` – OpenStack ID of the image which the master node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image.
-* `icclab.disco.components.heat.slaveimage` – OpenStack ID of the image which the slave node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image.
-* `icclab.disco.components.heat.masterflavor` – OpenStack ID of the master node's flavor
-* `icclab.disco.components.heat.slaveflavor` – OpenStack ID of the slave node's flavor; keep in mind that 
+* `icclab.disco.components.heat.masterimage` – OpenStack ID of the image which the master node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image. (see below)
+* `icclab.disco.components.heat.slaveimage` – OpenStack ID of the image which the slave node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image. (see below)
+* `icclab.disco.components.heat.masterflavor` – OpenStack ID of the master node's flavor (see below)
+* `icclab.disco.components.heat.slaveflavor` – OpenStack ID of the slave node's flavor; keep in mind that the processing will have to be done on these nodes (including the master node) so choose an appropriate flavor. (see below)
 * `icclab.disco.components.heat.slavecount` – Indicates the number of slave nodes deployed, additionally to the master node.
 * `icclab.disco.components.heat.networkname` – Name of the private network which DISCO is to create
 * `icclab.disco.components.heat.externalnetworkname` – Name of the external network within OpenStack that DISCO can connect to
 * `icclab.disco.dependencies.inject` – Names of the components to inject into the cluster (see below)
 
+The image IDs can be retrieved either over [Horizon](https://wiki.openstack.org/wiki/Horizon) or over the command line via `openstack image list`.
+
+For the flavors, just replace image with flavor: `openstack flavor list`.
 
 `icclab.disco.dependencies.inject` is certainly the most important parameter to set for DISCO. Here, you can define which distributed computing frameworks should be deployed on the new cluster. This is done in the form of a Python dictionary, i.e. with curly braces: `icclab.disco.dependencies.inject="{\"hadoop\",\"spark\"}"`
 
