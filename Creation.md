@@ -32,3 +32,21 @@ Headers `X-Tenant-Name` and `X-Auth-Token` are OpenStack specific: they specify 
 Header `X-OCCI-Attribute` takes the parameters for DISCO finally. They are explained in the next section.
 
 ## DISCO Backend
+The parameters given in header `X-OCCI-Attribute` are automatically forwarded to DISCO backend. The following settings are required for a successful deployment:
+
+* `icclab.disco.hurtle.username` – OpenStack username for cluster deployment
+* `icclab.disco.hurtle.region` – Needs to contain the OpenStack region for the deployment
+* `icclab.disco.hurtle.password` – The OpenStack password of the given user
+* `icclab.disco.components.heat.masterimage` – OpenStack ID of the image which the master node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image.
+* `icclab.disco.components.heat.slaveimage` – OpenStack ID of the image which the slave node should be built on. Currently, this has to be an Ubuntu Trusty 14.04 image.
+* `icclab.disco.components.heat.masterflavor` – OpenStack ID of the master node's flavor
+* `icclab.disco.components.heat.slaveflavor` – OpenStack ID of the slave node's flavor; keep in mind that 
+* `icclab.disco.components.heat.slavecount` – Indicates the number of slave nodes deployed, additionally to the master node.
+* `icclab.disco.components.heat.networkname` – Name of the private network which DISCO is to create
+* `icclab.disco.components.heat.externalnetworkname` – Name of the external network within OpenStack that DISCO can connect to
+* `icclab.disco.dependencies.inject` – Names of the components to inject into the cluster (see below)
+
+
+`icclab.disco.dependencies.inject` is certainly the most important parameter to set for DISCO. Here, you can define which distributed computing frameworks should be deployed on the new cluster. This is done in the form of a Python dictionary, i.e. with curly braces: `icclab.disco.dependencies.inject="{\"hadoop\",\"spark\"}"`
+
+The component names are those set in the component "repository". Dependency handling is automated within DISCO - if a component requires another component to be installed, DISCO will automatically take care of that.
