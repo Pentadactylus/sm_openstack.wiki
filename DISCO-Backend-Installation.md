@@ -14,4 +14,4 @@ cd disco
 sudo python setup.py install
 ```
 
-At this point, the DISCO Backend is installed and the configuration can start.
+At this point, the DISCO Backend is installed and the [configuration](DISCO-Backend-Configuration) can start.
