@@ -6,4 +6,6 @@ development:
 ```
 
 When running the dashboard, it is important to set the IP to bind to the right way. It can be found with the command `ifconfig`. The following command shows the version which binds to all network interfaces:
-`rails s -b "0.0.0.0"`
+`rails s -b "0.0.0.0"`.
+
+This command makes the dashboard accessible on the standard port 3000. If a different port is required, it can be set with the parameter `-p <port>`.
