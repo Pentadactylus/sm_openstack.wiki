@@ -6,4 +6,4 @@ curl -v -X DELETE http://<DISCO IP>:8888/disco/<UUID> \
 -H 'X-Tenant-Name: <tenantname>' \
 -H 'X-Auth-Token: <token>'
 ```
-Again, the UUID of the cluster is needed. If it is unknown, under [retrieval](Retrieval) is the way how to get it.
+Again, the UUID of the cluster is needed. If it is unknown, under [retrieval](Retrieval#find-lost-uuid) is the way how to get it.
