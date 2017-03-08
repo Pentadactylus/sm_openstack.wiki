@@ -26,7 +26,7 @@ So what is the OpenStack status now? The following states can occur:
 * `CREATE_FAILED` - if the deployment was not successful, a failed message is returned
 * `DELETE_IN_PROGRESS` - is actually the state after deletion has been initialised, but this state will never be shown as at this time, the cluster is already deleted from DISCO's resources
 
-***
+### Find lost UUID
 
 What can be done if the UUID is not known though? with the following command, every deployed cluster can be retrieved from DISCO:
 ```
