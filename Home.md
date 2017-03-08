@@ -6,7 +6,7 @@ DISCO is currently built as a Service Manager for [Hurtle](https://hurtle.it). F
 
 ## Core component installation
 In order to use DISCO services, at least the DISCO Backend has to be installed. In this case, the requests will have to be made over the REST interface of DISCO. The DISCO dashboard facilitates the access of the backend considerably. In this section, the installation of both components is explained clearly.
-* [DISCO Dashboard](https://github.com/icclab/disco-dashboard)
+* [DISCO Dashboard](DISCO-Dashboard-Installation)
 * [DISCO Backend](DISCO-Backend-Installation)
 
 ## Configuration process
