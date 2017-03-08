@@ -31,7 +31,7 @@ At the moment, DISCO supports only create, retrieve and delete of the CRUD opera
 * ["design patters"](Design-Patters)
 
 ## Supporting services
-* Hadoop
-* Spark
-* Jupyter
-* Zeppelin
+* [Hadoop](Hadoop)
+* [Spark](Spark)
+* [Jupyter](Jupyter)
+* [Zeppelin](Zeppelin)
