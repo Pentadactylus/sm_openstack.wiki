@@ -1,5 +1,5 @@
 ### Installation
-* [DISCO Dashboard](https://github.com/icclab/disco-dashboard)
+* [DISCO Dashboard](DISCO-Dashboard-Installation)
 * [DISCO Backend](DISCO-Backend-Installation)
 
 ### Configuration
