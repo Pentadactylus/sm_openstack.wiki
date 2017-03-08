@@ -1,8 +1,8 @@
-# Overview
+# Configuration
 The configuration of DISCO happens in one single file, sm.cfg. Most configurations can remain as they are, 
 
 ## sm.cfg
-The provided sm.cfg file is show in this paragraph (without comments). The individual parameters to be changed will be explained after it.
+The provided sm.cfg file from the /etc subdirectory in the repository is shown in this paragraph (without comments). The individual parameters to be changed will be explained after it. 
 ```
 [general]
 log_file=sm.log
@@ -41,6 +41,7 @@ Over `design_uri`, the service will be provided with OpenStack's identity endpoi
 This again is a Hurtle-specific section. Here, the service - i.e. DISCO - could be registered within OpenStack. However, this possibility is currently not provided. This is indicated with the setting `register_service` set to `false`.
 
 ## disco
-The actual DISCO service needs but one setting, called `framework_directory`. Here, the /sm/managers/data directory has to be indicated. The reason is because every component (i.e. framework such as Hadoop, Spark, ...) has its templates within that directory.
+The actual DISCO service needs but one setting, called `framework_directory`. Here, the location of the /sm/managers/data directory has to be indicated. The reason is that every component (i.e. framework such as Hadoop, Spark, ...) has its templates within that directory.
 
 # Starting DISCO Backend
+After configuring DISCO backend with the sm.cfg file, it can be started with the command `service_manager -c /path/to/sm.cfg`
