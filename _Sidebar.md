@@ -1,3 +1,5 @@
+## [Home](wiki)
+
 ### Installation
 * [DISCO Dashboard](DISCO-Dashboard-Installation)
 * [DISCO Backend](DISCO-Backend-Installation)
