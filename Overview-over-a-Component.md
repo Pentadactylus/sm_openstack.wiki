@@ -16,7 +16,7 @@ As shown in the picture on top, each component is located within a directory of 
 
 If however a dynamic entity has to be included into the deploying string, another file is needed within that directory: an XSLT file (ending .xsl) with runnable [XSLT 1.0](https://en.wikipedia.org/wiki/XSLT) code in it.
 
-The following listing shows Hadoop's deployment files, first of all the XML file and after that the XSLT file:
+The following listing shows Hadoop's deployment files, first of all the **XML file** and after that the XSLT file:
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <discocomponent>
@@ -66,7 +66,7 @@ The `/discocomponent/functions` part can contain defined files with Python funct
 
 The remaining tags (`hadoopstart`, `hadoopend`) are only relevant for the XSLT engine in the following part and can have an arbitrary name.
 
-This takes us to the dynamic part of deployment, the XSLT file:
+This takes us to the dynamic part of deployment, the **XSLT file**:
 ```
 <xsl:stylesheet version="1.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -98,3 +98,29 @@ This takes us to the dynamic part of deployment, the XSLT file:
 As mentioned before, the final output of the component is always taken from the content of `/discocomponent/output`. Additionally, the output of the XSLT transformation will be saved as new XML file within the DISCO engine. (not on the filesystem though) This means that each property which shall be provided by the component for other components to access has to be in the same XML structure as before. The first part of the XSLT file takes care of exactly this: it just copies each part of the XML file to the new output.
 
 Then, the actual composition can start. As the output is always located within `/discocomponent/output`, the easiest way is to match that tag within XSLT and create the final output dynamically within that part. This is the last section of the XSLT file above. In between can be defined function templates such as `slavesfile` in this case which will compose the dynamic part of the output. In this current case, the global output, the hadoopstart and the hadoopend contents are taken and in between, the template function `slavesfile` is called in order to create a list of the salves where Hadoop shall be deployed. (the template's content has been avoided for keeping this listing simple)
+
+One last part in this introduction is about the **Python functions** which can take dynamic creation to a whole new level. As Hadoop doesn't have any defined functions (the example above was a mockup), the file `shellfunctions.py` is presented here:
+
+```
+def indentshell(context,allcontent):
+    allcontent = str(allcontent)
+    # do something with allcontent string
+    # in this case, the string between <shell></shell> tags was indented
+    return allcontent # string
+```
+
+The first parameter of a function always has to be the context. After that come the parameters given within the XSLT statement. First of all, the namespace has to be made known within the XSLT file:
+
+```
+<xsl:stylesheet version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:shell="shell.xsl">
+```
+
+The name of the declaration file is always `<componentname>.xsl`
+ and the namespace's name is the component's name, denoted by `xmlns:<componentname>`. The call within the XSLT code is as follows:
+
+```
+<xsl:value-of select="shell:indentshell(/some/path/to/a/tag/text())" />
+```
+For further reference about XSLT parsing, please refer to [lxml.de](http://lxml.de/), the library's website.
