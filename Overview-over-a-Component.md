@@ -58,7 +58,17 @@ The second property, `/discocomponent/properties/property[@name='outputtype']` t
 
 At this point, the `/discocomponent/globaloutput` tag shall be mentioned: before processing the new component, DISCO inserts the current global output into that same tag as a string. The component can modify it (e.g. replace variables, insert tabs for indentation, ...).
 
-`/discocomponent/dependencies` defines which other components this component needs in order to function properly. Each component has to be defined with its name and required state as attributes. If specific variables are needed from that component, they can be defined as `variable` tags with the variable's name as attribute `name`. They will be inserted by DISCO into the same tags (NOTE: not as an attribute!) and can be used for deployment. 
+`/discocomponent/dependencies` defines which other components this component needs in order to function properly. Each component has to be defined with its name and required state as attributes. If specific variables are needed from that component, they can be defined as `variable` tags with the variable's name as attribute `name`. They will be inserted by DISCO into the same tags (NOTE: not as an attribute!) and can be used for deployment.
+
+Another note about dependencies: they can be tied to a specific state the component is in. Let's take a dependency from the shell component:
+
+```
+    <dependencies state="end">
+        <dependency name="shell" state="start" />
+    </dependencies>
+```
+
+There is an attribute `state` within the `dependencies` tag. That means that this dependency will only be taken into account when the current component is in the `end` state. In this current situation, the component depends on itself, but in a different state.
 
 The `/discocomponent/functions` part can contain defined files with Python functions for calling from within XSLT. (more about that later) Each file has to be located within the same directory and the file name has to be set as attribute `path`.
 
